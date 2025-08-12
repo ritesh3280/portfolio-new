@@ -1,0 +1,206 @@
+import { useState, useEffect, useRef } from 'react'
+import Hero from './components/Hero'
+import About from './components/About'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import Accomplishments from './components/Accomplishments'
+import Contact from './components/Contact'
+import Navigation from './components/Navigation'
+import './index.css'
+
+function App() {
+  const [activeSection, setActiveSection] = useState('hero')
+  const [isLoading, setIsLoading] = useState(true)
+  const neuralRef = useRef(null)
+
+
+
+  // Neural Network Animation (Optimized)
+  useEffect(() => {
+    const neural = neuralRef.current
+    if (!neural) return
+
+    const createNeuralNetwork = () => {
+      const nodes = []
+      const nodeCount = 15 // Reduced from 30 for better performance
+
+      // Create nodes
+      for (let i = 0; i < nodeCount; i++) {
+        const node = document.createElement('div')
+        node.className = 'neural-node'
+        node.style.left = `${Math.random() * 100}%`
+        node.style.top = `${Math.random() * 100}%`
+        node.style.animationDelay = `${Math.random() * 3}s`
+        neural.appendChild(node)
+        nodes.push(node)
+      }
+
+      // Reduce number of connections for better performance
+      nodes.forEach((node, index) => {
+        if (index < nodes.length - 1 && index % 2 === 0) { // Only every other connection
+          const connection = document.createElement('div')
+          connection.className = 'neural-connection'
+          
+          const rect1 = node.getBoundingClientRect()
+          const rect2 = nodes[index + 1].getBoundingClientRect()
+          
+          const distance = Math.sqrt(
+            Math.pow(rect2.left - rect1.left, 2) + Math.pow(rect2.top - rect1.top, 2)
+          )
+          
+          connection.style.width = `${distance}px`
+          connection.style.left = `${rect1.left}px`
+          connection.style.top = `${rect1.top}px`
+          connection.style.transform = `rotate(${Math.atan2(rect2.top - rect1.top, rect2.left - rect1.left)}rad)`
+          connection.style.animationDelay = `${Math.random() * 2}s`
+          
+          neural.appendChild(connection)
+        }
+      })
+    }
+
+    setTimeout(createNeuralNetwork, 1000)
+
+    return () => {
+      if (neural) neural.innerHTML = ''
+    }
+  }, [isLoading])
+
+  // Floating Particles (Optimized)
+  useEffect(() => {
+    const createParticle = () => {
+      const particle = document.createElement('div')
+      particle.className = 'floating-particle'
+      particle.style.left = `${Math.random() * 100}%`
+      particle.style.top = `${Math.random() * 100}%`
+      particle.style.setProperty('--dx', `${(Math.random() - 0.5) * 200}px`)
+      particle.style.setProperty('--dy', `${(Math.random() - 0.5) * 200}px`)
+      particle.style.animationDelay = `${Math.random() * 2}s`
+      document.body.appendChild(particle)
+      
+      setTimeout(() => {
+        if (particle.parentNode) {
+          particle.parentNode.removeChild(particle)
+        }
+      }, 6000) // Reduced from 8000ms
+    }
+
+    // Reduced frequency from 500ms to 1000ms for better performance
+    const interval = setInterval(createParticle, 1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setIsLoading(false)
+    }, 3000)
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ['hero', 'about', 'experience', 'projects', 'accomplishments', 'contact']
+      const scrollPosition = window.scrollY + 100
+
+      for (const section of sections) {
+        const element = document.getElementById(section)
+        if (element) {
+          const { offsetTop, offsetHeight } = element
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section)
+            break
+          }
+        }
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
+        <div className="text-center relative z-10">
+          <div className="terminal-window max-w-md mx-auto">
+            <div className="terminal-header">
+              <div className="terminal-dot bg-red-500"></div>
+              <div className="terminal-dot bg-yellow-500"></div>
+              <div className="terminal-dot bg-green-500"></div>
+              <span className="text-black font-bold ml-4">PORTFOLIO.exe</span>
+            </div>
+            <div className="terminal-content">
+              <div className="text-green-400 mb-4">
+                <div>$ sudo ./initialize_portfolio.sh</div>
+                <div className="ml-4 mt-2">Bootstrapping portfolio system...</div>
+                <div className="ml-4">Loading components...</div>
+                <div className="ml-4">Compiling application...</div>
+                <div className="ml-4">Initializing user interface...</div>
+                <div className="ml-4 text-cyan-400 animate-pulse">
+                  Ready to showcase skills<span className="typing-cursor">|</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="mt-8">
+            <div className="data-glitch text-4xl font-bold" data-text="LOADING PORTFOLIO">
+              LOADING PORTFOLIO
+            </div>
+          </div>
+        </div>
+        
+        {/* Loading Quantum Particles */}
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="quantum-particle"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              '--dx': `${(Math.random() - 0.5) * 300}px`,
+              '--dy': `${(Math.random() - 0.5) * 300}px`,
+              animationDelay: `${Math.random() * 2}s`
+            }}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Neural Network */}
+      <div className="neural-network" ref={neuralRef}></div>
+      
+      {/* Data Streams */}
+      {[...Array(8)].map((_, i) => (
+        <div
+          key={i}
+          className="data-stream"
+          style={{
+            left: `${Math.random() * 100}%`,
+            height: `${Math.random() * 300 + 100}px`,
+            animationDelay: `${Math.random() * 3}s`,
+            animationDuration: `${Math.random() * 2 + 2}s`
+          }}
+        />
+      ))}
+
+      <Navigation activeSection={activeSection} />
+      
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Accomplishments />
+        <Contact />
+      </main>
+    </div>
+  )
+}
+
+export default App
